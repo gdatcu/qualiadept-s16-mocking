@@ -10,7 +10,7 @@ import { TaskTrackerPage } from '../pages/TaskTrackerPage';
 const TITLU_DIACRITICE = 'Verifică încărcarea: ș, ț, ă, î, â';
 
 test.describe('Lista – date simulate de server', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   test('afișează cele trei task-uri simulate', async ({ tracker }) => {
     await expect(tracker.rows).toHaveCount(3);
@@ -38,7 +38,10 @@ test.describe('Lista – serverul trimite o listă goală', () => {
 // deci testul cere page, nu tracker (tracker ar naviga înaintea rutei).
 test('lista reală, tăiată la primele două task-uri', async ({ page }) => {
   await page.route(LISTA, async (route) => {
-    const raspuns = await route.fetch();
+    // Firefox cere și zstd, pe care route.fetch nu-l decomprimă
+    const raspuns = await route.fetch({
+      headers: { ...route.request().headers(), 'accept-encoding': 'gzip' },
+    });
     const taskuri = (await raspuns.json()) as TaskApi[];
     await route.fulfill({ response: raspuns, json: taskuri.slice(0, 2) });
   });

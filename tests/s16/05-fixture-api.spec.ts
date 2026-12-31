@@ -10,7 +10,7 @@ import {
 } from '../api/date';
 
 test.describe('5.2 lista simulată din fixture', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   test('afișează cele trei task-uri simulate', async ({ tracker }) => {
     await expect(tracker.rows).toHaveCount(3);

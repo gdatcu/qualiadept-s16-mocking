@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/api';
 import { MESAJE, TASKURI_SIMULATE, TODO_ID } from '../api/date';
 
 // Lista pornește din cele 3 task-uri simulate; DELETE merge la /todos/<id>
-test.use({ taskuriInitiale: TASKURI_SIMULATE });
+test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
 const TITLU = 'Task simulat: raport de bug';
 

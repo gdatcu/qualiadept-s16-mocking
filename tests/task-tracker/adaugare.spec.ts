@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/api';
 import { MESAJE, TASKURI_SIMULATE, TODOS } from '../api/date';
 
 // Lista pornește din cele 3 task-uri simulate; tracker a navigat deja
-test.use({ taskuriInitiale: TASKURI_SIMULATE });
+test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
 test.describe('Task Tracker – adăugare cu rețea controlată', () => {
   test('POST-ul trimite corpul corect și desenează rândul', async ({

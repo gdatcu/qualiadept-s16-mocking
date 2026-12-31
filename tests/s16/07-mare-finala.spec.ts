@@ -65,7 +65,7 @@ test.describe('Matrice – lista (GET)', () => {
 });
 
 test.describe('Matrice – salvare (POST)', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   for (const caz of cazuriPentru('salvare')) {
     test(titluTest(caz), async ({ page, tracker }) => {
@@ -101,7 +101,7 @@ test.describe('Matrice – salvare (POST)', () => {
 });
 
 test.describe('Matrice – ștergere (DELETE)', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   for (const caz of cazuriPentru('stergere')) {
     test(titluTest(caz), async ({ page, tracker }) => {
