@@ -10,7 +10,7 @@ import {
 } from '../api/date';
 
 test.describe('Ex 1 – lista simulată prin fixture', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   test('Ex 1 – trei task-uri simulate, niciunul real', async ({
     tracker,
@@ -70,7 +70,7 @@ test.describe('Ex 3 – lista cade cu 503', () => {
 });
 
 test.describe('Ex 4 – spion pe POST', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   test('Ex 4 – două task-uri trimit două cereri POST', async ({
     tracker,
@@ -132,7 +132,7 @@ test.describe('Ex 5 – răspunsul real, modificat', () => {
 });
 
 test.describe('Ex 6 – ștergere eșuată', () => {
-  test.use({ taskuriInitiale: TASKURI_SIMULATE });
+  test.use({ taskuriInitiale: [TASKURI_SIMULATE, { scope: 'test' }] });
 
   test('Ex 6 – rețea căzută la ștergere, rândul rămâne', async ({
     page,

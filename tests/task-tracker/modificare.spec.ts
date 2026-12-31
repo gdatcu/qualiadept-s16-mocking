@@ -4,13 +4,16 @@ import { TaskTrackerPage } from '../pages/TaskTrackerPage';
 
 // Lista REALĂ, modificată de rută: route.fetch → modifici → fulfill.
 // Ruta stă în test, deci testele cer page și deschid singure pagina.
+// Fără zstd: Firefox îl cere, iar route.fetch nu-l decomprimă.
 const TITLU_NOU = 'Titlu schimbat de rută';
 const AL_SASELEA = 'Task adăugat de rută';
 
 test.describe('Task Tracker – răspunsul real, modificat', () => {
   test('primul task primește un titlu nou', async ({ page }) => {
     await page.route(LISTA, async (route) => {
-      const raspuns = await route.fetch();
+      const raspuns = await route.fetch({
+        headers: { ...route.request().headers(), 'accept-encoding': 'gzip' },
+      });
       const taskuri = (await raspuns.json()) as TaskApi[];
       const modificate = taskuri.map((task) =>
         task.id === 1 ? { ...task, title: TITLU_NOU } : task,
@@ -27,7 +30,9 @@ test.describe('Task Tracker – răspunsul real, modificat', () => {
 
   test('ruta adaugă un al șaselea task', async ({ page }) => {
     await page.route(LISTA, async (route) => {
-      const raspuns = await route.fetch();
+      const raspuns = await route.fetch({
+        headers: { ...route.request().headers(), 'accept-encoding': 'gzip' },
+      });
       const taskuri = (await raspuns.json()) as TaskApi[];
       const extinse = [...taskuri, taskApi(6, AL_SASELEA)];
       await route.fulfill({ response: raspuns, json: extinse });
@@ -42,7 +47,9 @@ test.describe('Task Tracker – răspunsul real, modificat', () => {
 
   test('lista vine în ordine inversă', async ({ page }) => {
     await page.route(LISTA, async (route) => {
-      const raspuns = await route.fetch();
+      const raspuns = await route.fetch({
+        headers: { ...route.request().headers(), 'accept-encoding': 'gzip' },
+      });
       const taskuri = (await raspuns.json()) as TaskApi[];
       await route.fulfill({ response: raspuns, json: taskuri.reverse() });
     });
