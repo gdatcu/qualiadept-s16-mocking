@@ -1,5 +1,7 @@
 # QualiAdept QA Automation Bootcamp – Sesiunea 16: API Mocking
 
+English version: https://github.com/gdatcu/qualiadept-s16-mocking-en
+
 Repository-ul Sesiunii 16 (Modulul 7 – Interceptare Rețea & Advanced Testing): testele **controlează rețeaua**.
 Cu `page.route` și `route.fulfill` hotărăști ce „trimite serverul”: o listă simulată, o listă goală, o eroare 500,
 o rețea căzută (`route.abort`). Cu `route.fetch` modifici răspunsul real, cu un handler-spion verifici ce pleacă spre
