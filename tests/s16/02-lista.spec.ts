@@ -131,8 +131,11 @@ test.describe('2.4 lista goală (TT-63)', () => {
 
     await tracker.goto();
 
-    // Comportamentul dorit; azi nu există
-    await expect(page.getByText('Nu ai niciun task')).toBeVisible();
+    // Comportamentul dorit; azi nu există. Timeout scurt: mesajul ar
+    // apărea imediat, iar testul se termină înainte de pop-up (2–6 s)
+    await expect(page.getByText('Nu ai niciun task')).toBeVisible({
+      timeout: 1_000,
+    });
   });
 });
 
