@@ -70,8 +70,11 @@ test.describe('3.3 adăugarea unui task eșuează', () => {
     });
     await tracker.addTask('Salvare: aștept un mesaj');
 
-    // Clasa nu are un locator pentru mesaj: îl căutăm direct
-    await expect(page.getByText(MESAJE.eroareSalvare)).toBeVisible();
+    // Clasa nu are un locator pentru mesaj: îl căutăm direct.
+    // Timeout scurt: testul se termină înainte de pop-up (2–6 s)
+    await expect(page.getByText(MESAJE.eroareSalvare)).toBeVisible({
+      timeout: 1_000,
+    });
   });
 
   test('POST cu 200 în loc de 201 nu desenează nimic', async ({ page }) => {
